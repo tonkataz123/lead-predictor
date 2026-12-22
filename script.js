@@ -1,6 +1,72 @@
 // Short way to find an element by its id
 const get = id => document.getElementById(id);
 
+// All texts in both languages
+const translations = {
+  en: {
+    language: 'Language',
+    currency: 'Currency',
+    usd: '$ US Dollar',
+    eur: '€ Euro',
+    gbp: '£ British Pound',
+    start: 'Campaign Start',
+    end: 'Campaign End',
+    revenue: 'Total Revenue',
+    orderValue: 'Avg. Order Value',
+    leadRate: 'Lead Response Rate',
+    prospectRate: 'Prospect Response Rate',
+    prospects: 'Prospects',
+    leads: 'Leads',
+    customers: 'Customers',
+    month: 'Month',
+    months: 'Months',
+    people: 'people',
+    numberError: 'Enter a revenue of 0 or more and an order value above 0.',
+    dateError: 'The end date must be after the start date.',
+    lengthError: 'The campaign can be up to 5 years long.'
+  },
+  bg: {
+    language: 'Език',
+    currency: 'Валута',
+    usd: '$ Щатски долар',
+    eur: '€ Евро',
+    gbp: '£ Британска лира',
+    start: 'Начало на кампанията',
+    end: 'Край на кампанията',
+    revenue: 'Общ оборот',
+    orderValue: 'Средна стойност на поръчката',
+    leadRate: 'Процент на отговорите от потенциални клиенти',
+    prospectRate: 'Процент на отговорите от контакти',
+    prospects: 'Контакти',
+    leads: 'Потенциални клиенти',
+    customers: 'Клиенти',
+    month: 'Месец',
+    months: 'Месеци',
+    people: 'души',
+    numberError: 'Въведете оборот от поне 0 и стойност на поръчката над 0.',
+    dateError: 'Крайната дата трябва да е след началната.',
+    lengthError: 'Кампанията може да продължи най-много 5 години.'
+  }
+};
+
+// Returns a text in the selected language
+function t(key) {
+  return translations[get('language').value][key];
+}
+
+function updateLanguage() {
+  document.documentElement.lang = get('language').value;
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    element.textContent = t(element.dataset.i18n);
+  });
+}
+
+function updateCurrency() {
+  document.querySelectorAll('.symbol').forEach(element => {
+    element.textContent = get('currency').value;
+  });
+}
+
 // Shows the slider values as percentages
 function showRates() {
   get('lead-rate-text').textContent = Number(get('lead-rate').value).toFixed(2) + '%';
@@ -24,13 +90,13 @@ function countMonths(start, end) {
 // Returns an error message, or an empty text when everything is correct
 function findError(revenue, orderValue, start, end) {
   if (get('revenue').value === '' || revenue < 0 || !(orderValue > 0)) {
-    return 'Enter a revenue of 0 or more and an order value above 0.';
+    return t('numberError');
   }
   if (!start || !end || end <= start) {
-    return 'The end date must be after the start date.';
+    return t('dateError');
   }
   if (countMonths(start, end) > 60) {
-    return 'The campaign can be up to 5 years long.';
+    return t('lengthError');
   }
   return '';
 }
@@ -71,7 +137,7 @@ const chart = new Chart(get('chart'), {
     interaction: { mode: 'index', axis: 'y', intersect: false },
     scales: {
       x: {
-        ticks: { color: textColor, precision: 0, maxRotation: 0, callback: value => value + ' ' + 'people' },
+        ticks: { color: textColor, precision: 0, maxRotation: 0, callback: value => value + ' ' + t('people') },
         grid: { color: 'rgba(113, 128, 150, 0.25)' }
       },
       y: {
@@ -85,7 +151,7 @@ const chart = new Chart(get('chart'), {
       tooltip: {
         displayColors: false,
         itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
-        callbacks: { title: items => 'Month' + ' #' + items[0].label }
+        callbacks: { title: items => t('month') + ' #' + items[0].label }
       }
     }
   }
@@ -100,15 +166,17 @@ function updateChart(result, months) {
 
   chart.data.labels = labels;
   ['prospects', 'leads', 'customers'].forEach((key, index) => {
-    chart.data.datasets[index].label = key[0].toUpperCase() + key.slice(1);
+    chart.data.datasets[index].label = t(key);
     chart.data.datasets[index].data = labels.map(month => Math.round(result[key] * month / months));
   });
-  chart.options.scales.y.title.text = 'Months';
+  chart.options.scales.y.title.text = t('months');
   chart.update();
 }
 
 // Runs on every change in the form
 function update() {
+  updateLanguage();
+  updateCurrency();
   showRates();
 
   const revenue = Number(get('revenue').value);
