@@ -74,9 +74,6 @@ body {
   gap: 24px;
 }
 
-/* Temporary height, until the chart is added */
-.results { min-height: 465px; }
-
 /* Keeps the color on pages longer than the screen */
 html {
   background: var(--bg-light);
@@ -204,6 +201,13 @@ output {
   height: 100%;
   border-radius: 6px;
   background: #ffffff;
+}
+
+/* Chart.js needs a parent with a fixed height */
+.chart {
+  position: relative;
+  height: 415px;
+  min-width: 0;
 }
 
 /* Smaller screens: one column */

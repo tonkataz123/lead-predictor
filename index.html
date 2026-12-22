@@ -66,8 +66,9 @@
 
     <main class="content">
       <section class="panel results" aria-label="Forecast">
-        <!-- Monthly chart: added in feature/chart -->
-        <div class="chart"></div>
+        <div class="chart">
+          <canvas id="chart"></canvas>
+        </div>
 
         <div class="cards">
           <article class="card prospects">
@@ -108,6 +109,7 @@
       </section>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

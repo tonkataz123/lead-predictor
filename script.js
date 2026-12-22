@@ -41,6 +41,72 @@ function showCard(id, number, percent) {
   get(id + '-bar').style.width = percent + '%';
 }
 
+// Creates one group of bars for the chart
+function createBars(color, thickness, order) {
+  return {
+    data: [],
+    backgroundColor: color,
+    grouped: false,            // draw the bars on top of each other
+    barPercentage: thickness,
+    categoryPercentage: 1,
+    order: order               // a bigger number is drawn further back
+  };
+}
+
+const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text');
+
+const chart = new Chart(get('chart'), {
+  type: 'bar',
+  data: {
+    labels: [],
+    datasets: [
+      createBars('#66717f', 0.9, 3),
+      createBars('#818b9e', 0.8, 2),
+      createBars('#b8bfce', 0.66, 1)
+    ]
+  },
+  options: {
+    indexAxis: 'y',            // horizontal bars
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', axis: 'y', intersect: false },
+    scales: {
+      x: {
+        ticks: { color: textColor, precision: 0, maxRotation: 0, callback: value => value + ' ' + 'people' },
+        grid: { color: 'rgba(113, 128, 150, 0.25)' }
+      },
+      y: {
+        title: { display: true, color: textColor },
+        ticks: { color: textColor },
+        grid: { color: 'rgba(113, 128, 150, 0.25)' }
+      }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        displayColors: false,
+        itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
+        callbacks: { title: items => 'Month' + ' #' + items[0].label }
+      }
+    }
+  }
+});
+
+// Month 3 of 6 shows 3/6 of the total, so the last month shows all of it
+function updateChart(result, months) {
+  const labels = [];
+  for (let month = 1; month <= months; month++) {
+    labels.push(month);
+  }
+
+  chart.data.labels = labels;
+  ['prospects', 'leads', 'customers'].forEach((key, index) => {
+    chart.data.datasets[index].label = key[0].toUpperCase() + key.slice(1);
+    chart.data.datasets[index].data = labels.map(month => Math.round(result[key] * month / months));
+  });
+  chart.options.scales.y.title.text = 'Months';
+  chart.update();
+}
+
 // Runs on every change in the form
 function update() {
   showRates();
@@ -63,6 +129,7 @@ function update() {
   showCard('prospects', result.prospects, 100);
   showCard('leads', result.leads, prospectRate);
   showCard('customers', result.customers, prospectRate * leadRate / 100);
+  updateChart(result, countMonths(start, end));
 }
 
 document.querySelectorAll('input, select').forEach(field => {
