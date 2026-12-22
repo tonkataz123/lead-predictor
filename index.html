@@ -59,6 +59,8 @@
             <input type="number" id="order-value" min="1" value="1000">
           </span>
         </label>
+
+        <p id="error" class="error" role="alert"></p>
       </section>
     </aside>
 
@@ -67,8 +69,28 @@
         <!-- Monthly chart: added in feature/chart -->
         <div class="chart"></div>
 
-        <!-- Result cards: added in feature/calculations -->
-        <div class="cards"></div>
+        <div class="cards">
+          <article class="card prospects">
+            <h2>Prospects</h2>
+            <span class="percent" id="prospects-percent"></span>
+            <strong class="number" id="prospects"></strong>
+            <div class="bar"><div id="prospects-bar"></div></div>
+          </article>
+
+          <article class="card leads">
+            <h2>Leads</h2>
+            <span class="percent" id="leads-percent"></span>
+            <strong class="number" id="leads"></strong>
+            <div class="bar"><div id="leads-bar"></div></div>
+          </article>
+
+          <article class="card customers">
+            <h2>Customers</h2>
+            <span class="percent" id="customers-percent"></span>
+            <strong class="number" id="customers"></strong>
+            <div class="bar"><div id="customers-bar"></div></div>
+          </article>
+        </div>
       </section>
 
       <section class="panel rates" aria-label="Response rates">

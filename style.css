@@ -142,6 +142,70 @@ output {
   outline-offset: 2px;
 }
 
+.error {
+  margin: 0;
+  color: #f6a5a5;
+  font-size: 14px;
+}
+
+.error:empty {
+  display: none;
+}
+
+/* Result cards */
+.cards {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.prospects { background: #5a6576; }
+.leads     { background: #69748a; }
+.customers { background: #b8bfce; color: #141b2b; }
+
+.percent {
+  font-weight: 700;
+}
+
+.number,
+.bar {
+  grid-column: 1 / -1;
+}
+
+.number {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #3d4859;
+}
+
+.bar div {
+  height: 100%;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
 /* Smaller screens: one column */
 @media (max-width: 900px) {
   .app,
