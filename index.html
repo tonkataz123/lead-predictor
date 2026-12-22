@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1 class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16l-6 7v6l-4 2v-8z"/>
+        </svg>
+        <span><strong>Lead</strong>Predictor</span>
+      </h1>
+
+      <!-- Campaign settings: added in feature/inputs -->
+      <section class="panel settings" aria-label="Campaign settings"></section>
+    </aside>
+
+    <main class="content">
+      <section class="panel results" aria-label="Forecast">
+        <!-- Monthly chart: added in feature/chart -->
+        <div class="chart"></div>
+
+        <!-- Result cards: added in feature/calculations -->
+        <div class="cards"></div>
+      </section>
+
+      <!-- Rate sliders: added in feature/inputs -->
+      <section class="panel rates" aria-label="Response rates"></section>
+    </main>
+  </div>
+</body>
+</html>
