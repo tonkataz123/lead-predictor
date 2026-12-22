@@ -16,8 +16,50 @@
         <span><strong>Lead</strong>Predictor</span>
       </h1>
 
-      <!-- Campaign settings: added in feature/inputs -->
-      <section class="panel settings" aria-label="Campaign settings"></section>
+      <section class="panel settings" aria-label="Campaign settings">
+        <label>
+          <span>Language</span>
+          <select id="language">
+            <option value="en">🇺🇸 English</option>
+            <option value="bg">🇧🇬 Български</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Currency</span>
+          <select id="currency">
+            <option value="$">$ US Dollar</option>
+            <option value="€">€ Euro</option>
+            <option value="£">£ British Pound</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Campaign Start</span>
+          <input type="date" id="start" value="2026-05-08">
+        </label>
+
+        <label>
+          <span>Campaign End</span>
+          <input type="date" id="end" value="2026-11-04">
+        </label>
+
+        <label>
+          <span>Total Revenue</span>
+          <span class="money">
+            <span class="symbol">$</span>
+            <input type="number" id="revenue" min="0" value="10000">
+          </span>
+        </label>
+
+        <label>
+          <span>Avg. Order Value</span>
+          <span class="money">
+            <span class="symbol">$</span>
+            <input type="number" id="order-value" min="1" value="1000">
+          </span>
+        </label>
+      </section>
     </aside>
 
     <main class="content">
@@ -29,9 +71,21 @@
         <div class="cards"></div>
       </section>
 
-      <!-- Rate sliders: added in feature/inputs -->
-      <section class="panel rates" aria-label="Response rates"></section>
+      <section class="panel rates" aria-label="Response rates">
+        <label>
+          <span>Lead Response Rate</span>
+          <input type="range" id="lead-rate" min="1" max="100" value="40">
+          <output id="lead-rate-text"></output>
+        </label>
+
+        <label>
+          <span>Prospect Response Rate</span>
+          <input type="range" id="prospect-rate" min="1" max="100" value="20">
+          <output id="prospect-rate-text"></output>
+        </label>
+      </section>
     </main>
   </div>
+  <script src="script.js"></script>
 </body>
 </html>
